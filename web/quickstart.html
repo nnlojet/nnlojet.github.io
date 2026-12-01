@@ -40,8 +40,7 @@ The <kbd>cmake</kbd> command can be invoked with additional options using <kbd>-
    <li> <kbd>LHAPDF_ROOT_DIR=/path/to/LHAPDF</kbd>: <br>CMake will attempt to find the library automatically, but the path can be supplied manually;</li>
    <li> <kbd>Python3_ROOT_DIR=/path/to/python</kbd>: <br>CMake will attempt to find a python installation automatically, but the path can be supplied manually;</li>
    <li> <kbd>DOKAN=ON|OFF</kbd>:<br>optionally skip the installation of the <kbd>dokan</kbd> workflow script <kbd>nnlojet-run</kbd> (default: <kbd>ON</kbd>);</li>
-   <li> <kbd>DOKAN_FETCH_PYTHON=ON|OFF</kbd>:<br>instead of using a Python interpreter installed on the system, download a self-contained Python 3.12 build during <kbd>make install</kbd>, used only by the <kbd>nnlojet-run</kbd> workflow; useful on systems without Python 3.10 or newer (default: <kbd>OFF</kbd>);</li>
-   <li> <kbd>FASTJET=ON|OFF</kbd>:<br>enable the interface to the <a href="https://fastjet.fr/" target="_blank">FastJet</a> library for additional jet definitions (default: <kbd>OFF</kbd>).</li>
+   <li> <kbd>DOKAN_FETCH_PYTHON=ON|OFF</kbd>:<br>instead of using a Python interpreter installed on the system, download a self-contained Python 3.12 build during <kbd>make install</kbd>, used only by the <kbd>nnlojet-run</kbd> workflow; useful on systems without Python 3.10 or newer (default: <kbd>OFF</kbd>).</li>
 </ul>
 <p>
 For system-dependent settings (e.g. compiler preferences and options) the user should consult the <kbd>cmake</kbd> documentation for details.

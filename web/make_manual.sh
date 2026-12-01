@@ -64,7 +64,7 @@ ${MYSED} -i -z -E 's/\\\n( *)\&/\\\n\1\\mrowcell \&/g' manual.tex
 ${MYSED} -i '/\\usepackage{mathtools}/d' manual.tex
 ${MYSED} -i '/\\urlstyle{same}/d' manual.tex
 
-# lwarp writes \textsc in capitals (FastJet -> FASTJET): keep the case, CSS shows small caps
+# lwarp writes \textsc in capitals (Vegas -> VEGAS): keep the case, CSS shows small caps
 ${MYSED} -i 's/\\textsc{/\\HTMLtextsc{/g' manual.tex
 ${MYSED} -i '/\\begin{document}/i\\\newcommand{\\HTMLtextsc}[1]{\\InlineClass{textsc}{#1}}' manual.tex
 

@@ -99,7 +99,7 @@ def clean_fragment(text: str, title: str) -> str:
 
 RUNCARD_KEYWORDS = re.compile(
     r'^(\s*)((?:END_)?(?:PROCESS|RUN|PARAMETERS|SELECTORS|HISTOGRAMS|HISTOGRAM_SELECTORS|SCALES|CHANNELS'
-    r'|FASTJET|COMPOSITE|OR)|REWEIGHT|PDF_INTERPOLATION)\b', re.M)
+    r'|COMPOSITE|OR)|REWEIGHT|PDF_INTERPOLATION)\b', re.M)
 
 
 def highlight_code(pre: lhtml.HtmlElement) -> None:
