@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -25,6 +26,27 @@ PAGES = {
     'faq.html': 'FAQ',
     'collaboration.html': 'Collaboration',
 }
+
+
+def manual_sidebar(navigation: list[dict], current: str) -> str:
+    """Manual pages as nested lists; sub-pages are shown only within the current chapter."""
+    def render(indices: list[int]) -> str:
+        out, k = [], 0
+        while k < len(indices):
+            page = navigation[indices[k]]
+            sub = []
+            for i in indices[k+1:]:
+                if navigation[i]['level'] <= page['level']:
+                    break
+                sub.append(i)
+            mark = ' aria-current="page"' if page['file'] == current else ''
+            item = f'<li><a href="{html.escape(page["file"], quote=True)}"{mark}>{html.escape(page["title"])}</a>'
+            if sub and current in [page['file']] + [navigation[i]['file'] for i in sub]:
+                item += '<ol>' + render(sub) + '</ol>'
+            out.append(item + '</li>')
+            k += 1 + len(sub)
+        return ''.join(out)
+    return render(list(range(len(navigation))))
 
 
 def main() -> None:
@@ -69,13 +91,14 @@ def main() -> None:
     notice = '<p role="status"><strong>Local preview — not for publication.</strong> Unavailable release downloads are disabled.</p>' if args.preview else ''
     template = template.replace('BANNER\n', notice)
     manual_scripts = '''<script src="index_files/lwarp.js"></script>
+<script defer src="index_files/manual.js"></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>'''
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
-    for folder in ['index_files', 'runcards', 'example_runs']:
+    for folder in ['index_files', 'runcards', 'previous_meetings']:  # example_runs: not published until the results are checked
         shutil.copytree(WEB / folder, OUTPUT / folder)
-    for name in ['nnlogo.svg', 'NNLOJET_meeting_2025.jpg', 'NNLOJET_meeting_2026.jpg', 'exampleZ.run']:
+    for name in ['nnlogo.svg', 'NNLOJET_meeting_2026.jpg', 'exampleZ.run']:
         shutil.copy2(WEB / name, OUTPUT / name)
     for pattern in ['*.png', '*.svg']:
         for path in (BUILD / 'html').glob(pattern):
@@ -84,7 +107,12 @@ def main() -> None:
         if path.is_dir():
             shutil.copytree(path, OUTPUT / path.name)
     shutil.copy2(BUILD / 'lwarp.js', OUTPUT / 'index_files/lwarp.js')
-    for name in ['nnlojet-manual.pdf', 'nnlojet-v1.0.0.pdf']:
+    # Latest manual under a fixed name, plus a copy named after the NNLOJET version it documents.
+    version = re.search(r'\\newcommand\{\\nnlojetversion\}\{([^}]+)\}',
+                        (WEB.parent / 'manual' / 'NNLOJET.tex').read_text(encoding='utf-8'))
+    if not version:
+        raise SystemExit('Could not find \\nnlojetversion in manual/NNLOJET.tex.')
+    for name in ['nnlojet-manual.pdf', f'nnlojet-manual-v{version[1]}.pdf']:
         shutil.copy2(BUILD / 'manual.pdf', OUTPUT / name)
     for relative, source in release_assets.items():
         (OUTPUT / relative).parent.mkdir(parents=True, exist_ok=True)
@@ -94,10 +122,21 @@ def main() -> None:
         for target, title in PAGES.items():
             children = ''
             if target == 'manual.html' and name in manual_names:
-                children = '<ol>' + ''.join(f'<li><a href="{html.escape(p["file"], quote=True)}">{html.escape(p["title"])}</a></li>' for p in navigation) + '</ol>'
+                children = '<ol>' + manual_sidebar(navigation, name) + '</ol>'
             new_tab = ' target="_blank" rel="noopener"' if target.endswith('.pdf') else ''
             sidebar.append(f'<li><a href="{target}"{new_tab}>{title}</a>{children}</li>')
-        page = (template.replace('SIDEBAR', '\n'.join(sidebar))
+        # Browser tab title, e.g. "NNLOJET – Quick start" or "NNLOJET Manual v1.0.3 – Run block".
+        manual_title = f'NNLOJET Manual v{version[1]}'
+        if name == 'index.html':
+            page_title = 'NNLOJET'
+        elif name == 'manual.html':
+            page_title = manual_title
+        elif name in manual_names:
+            page_title = manual_title + ' – ' + next(p['title'] for p in navigation if p['file'] == name)
+        else:
+            page_title = 'NNLOJET – ' + PAGES[name]
+        page = (template.replace('TITLE', html.escape(page_title))
+                .replace('SIDEBAR', '\n'.join(sidebar))
                 .replace('MANUAL\n', manual_scripts if name in manual_names else '')
                 .replace('CONTENT', content))
         # Repair legacy fragment nesting.

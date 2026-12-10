@@ -9,12 +9,15 @@
 
 \documentclass{SciPost}
 
+% Version of NNLOJET described by this manual.
+\newcommand{\nnlojetversion}{1.0.3}
+
 % Prevent all line breaks in inline equations.
 \binoppenalty=10000
 \relpenalty=10000
 
 \hypersetup{
-    pdftitle=NNLOJET,
+    pdftitle={NNLOJET Manual v\nnlojetversion},
     pdfauthor=NNLOJET,
     colorlinks,
     linkcolor={red!50!black},
@@ -166,7 +169,6 @@
 \DeclareRobustCommand{\keV}{\ensuremathrm{keV}\xspace}
 \DeclareRobustCommand{\MeV}{\ensuremathrm{MeV}\xspace}
 \DeclareRobustCommand{\GeV}{\ensuremathrm{GeV}\xspace}
-\DeclareRobustCommand{\TeV}{\ensuremathrm{TeV}\xspace}
 \DeclareRobustCommand{\nb}{\ensuremathrm{nb}\xspace}
 \DeclareRobustCommand{\pb}{\ensuremathrm{pb}\xspace}
 \DeclareRobustCommand{\fb}{\ensuremathrm{fb}\xspace}
@@ -298,8 +300,8 @@
 
 \fancypagestyle{SPstyle}{
 \fancyhf{}
-\lhead{\colorbox{scipostblue}{\bf \color{white} ~SciPost Physics Codebases }}
-\rhead{{\bf \color{scipostdeepblue} ~Submission }}
+\lhead{\colorbox{scipostblue}{\bf \color{white} ~NNLOJET Manual }}
+\rhead{{\bf \color{scipostdeepblue} ~v\nnlojetversion }}
 \renewcommand{\headrulewidth}{1pt}
 \fancyfoot[C]{\textbf{\thepage}}
 }
@@ -308,15 +310,9 @@
 
 \pagestyle{SPstyle}
 
-\vspace*{-3.5em}
-\begin{flushright}
-CERN-TH-2025-012, IPPP/25/09, ZU-TH 11/25
-\end{flushright}
-
 \begin{center}
 {\Large \textbf{\color{scipostdeepblue}{
-  NNLOJET: a parton-level event generator for\\
-  jet cross sections at NNLO QCD accuracy
+  NNLOJET Manual v\nnlojetversion
 }}}
 \end{center}
 
@@ -325,88 +321,6 @@ CERN-TH-2025-012, IPPP/25/09, ZU-TH 11/25
   \\*\medskip
   \textbf{NNLOJET Collaboration}
 \end{center}
-
-\begin{center}\textbf{
-A.~Huss$^{1,\star}$, L.~Bonino$^{2}$, O.~Braun-White$^{3}$, S.~Caletti$^4$, X.~Chen$^{5}$, J.~Cruz--Martinez$^{1}$, J.~Currie$^{3}$, Y.S. Dai$^{5}$, W.~Feng$^{2}$,
-G.~Fontana$^{2}$,  E.~Fox$^{3}$, R.~Gauld$^{6}$, A.~Gehrmann--De~Ridder$^{2,4}$,
-T.~Gehrmann$^{2}$, E.W.N.~Glover$^{3}$, M.~H\"ofer$^{7}$,
-P.~Jakub\v{c}\'{i}k$^{2}$, M.~Jaquier$^{8}$, M.~L\"ochner$^{2}$,
-F.~Lorkowski$^{2}$, I.~Majer$^{4}$, M.~Marcoli$^{3}$, P.~Meinzinger$^{2}$, F.~Merlotti$^{4}$, J.~Mo$^{2}$,
-T.~Morgan$^{3}$, J.~Niehues$^{3,9}$,
-J.~Pires$^{10,11}$, C.~T.~Preuss$^{12,13}$, A.~Rodriguez Garcia$^4$, K.~Sch\"onwald$^{2}$,
-R.~Sch\"urmann$^{2}$, V.~Sotnikov$^{2}$, G.~Stagnitto$^{14}$, H.T. Sun$^{5}$, D.~Walker$^{3}$, S.~Wells$^{3}$, J.~Whitehead$^{15}$, T.Z.~Yang$^{2}$ and
-H.~Zhang$^{16}$
-}\end{center}
-
-\begin{center}
-% affiliations - Format: institute, city, country
-{\bf 1} Theoretical Physics Department, CERN, 1211 Geneva 23, Switzerland
-\\
-{\bf 2} Physik-Institut, Universit\"at Z\"urich, Winterthurerstrasse 190, 8057 Z\"urich, Switzerland
-\\
-{\bf 3} Institute for Particle Physics Phenomenology, Department of Physics,\\ University of Durham, Durham, DH1 3LE, UK
-\\
-{\bf 4} Institute for Theoretical Physics, ETH, CH-8093 Z\"urich, Switzerland
-\\
-{\bf 5} School of Physics, Shandong University, Jinan, Shandong 250100, China
-\\
-{\bf 6} Max-Planck-Institut f\"ur Physik, Werner-Heisenberg-Institut, 85748 Garching, Germany
-\\
-{\bf 7} Institute for Theoretical Physics, KIT, 76131 Karlsruhe, Germany
-\\
-{\bf 8} Institute for Theoretical Particle Physics, KIT, 76131 Karlsruhe, Germany
-\\
-{\bf 9} EKFZ for Digital Health, TU Dresden, 01307 Dresden, Germany
-\\
-{\bf 10}  LIP, Avenida Professor Gama Pinto 2, 1649-003 Lisboa, Portugal
-\\
-{\bf 11} Faculdade de Ciências, Universidade de Lisboa, 1749-016 Lisboa, Portugal
-\\
-{\bf 12} Department of Physics, University of Wuppertal, 42119 Wuppertal, Germany
-\\
-{\bf 13} Institut f\"ur Theoretische Physik, Georg-August-Universität G\"ottingen, \\  37077 G\"ottingen, Germany
-\\
-{\bf 14} Universit\`{a} degli Studi di Milano-Bicocca and INFN, \\Piazza della Scienza 3, 20126 Milano, Italy
-\\
-{\bf 15} Jagiellonian University,
-ul.\ prof.\ Stanislawa \L{}ojasiewicza 11, 31-342 Krak\'ow, Poland\\
-{\bf 16} PSI Center for Neutron and Muon Sciences, 5232 Villigen PSI, Switzerland
-% email address of corresponding author(s)
-\\[\baselineskip]
-$\star$ \href{mailto:alexander.huss@cern.ch}{\small alexander.huss@cern.ch}
-%\,,\quad
-%$\dagger$ \href{mailto:email2}{\small email2}
-\end{center}
-
-
-\section*{\color{scipostdeepblue}{Abstract}}
-{\boldmath\textbf{%
-The antenna subtraction method for NNLO QCD calculations is implemented in the NNLOJET parton-level event generator code
-to compute jet cross sections and related observables in electron--positron, lepton--hadron and hadron--hadron collisions. We describe the open-source
-NNLOJET code and its usage.
-}}
-
-\vspace{\baselineskip}
-% \vfill
-
-%%%%%%%%%% BLOCK: Copyright information
-% This block will be filled during the proof stage, and finilized just before publication.
-% It exists here only as a placeholder, and should not be modified by authors.
-\noindent\textcolor{white!90!black}{%
-\fbox{\parbox{0.975\linewidth}{%
-\textcolor{white!40!black}{\begin{tabular}{lr}%
-  \begin{minipage}{0.6\textwidth}%
-    {\small Copyright attribution to authors. \newline
-    This work is a submission to SciPost Physics Codebases. \newline
-    License information to appear upon publication. \newline
-    Publication information to appear upon publication.}
-  \end{minipage} & \begin{minipage}{0.4\textwidth}
-    {\small Received Date \newline Accepted Date \newline Published Date}%
-  \end{minipage}
-\end{tabular}}
-}}
-}
-%%%%%%%%%% BLOCK: Copyright information
 
 
 
@@ -426,7 +340,7 @@ NNLOJET code and its usage.
 
 The Standard Model of particle physics is firmly established as the theoretical framework describing the interaction of
 elementary particles up to the highest energy scales that are accessible at particle collider experiments.
-Increasingly accurate experimental measurements allow to test the Standard Model and to
+Increasingly accurate experimental measurements allow one to test the Standard Model and to
 determine its parameters at an unprecedented level of quantitative precision. To enable these
 precision physics studies, a close interplay between experimental measurements and theoretical
 predictions is required.
@@ -494,15 +408,16 @@ processes with colour-neutral or heavy-quark final states,
  and the NNLO-upgrade of the \textsc{MCFM} code~\cite{Campbell:2019dru,Campbell:2022gdq} for selected di-boson processes, as well as a range of codes each covering individual processes at NNLO accuracy~\cite{Catani:2007vq,Anastasiou:2003yy,Catani:2009sm,Gavin:2010az,Catani:2011qz,Cacciari:2015jma,Camarda:2019zyx,DelDuca:2024ovc,Sherpa:2024mfk}.
 
 
-In this work, we present the open-source release of the NNLOJET parton-level event generator
+This manual documents version v\nnlojetversion{} of the open-source NNLOJET parton-level event generator
 code, which employs the antenna subtraction method~\cite{Gehrmann-DeRidder:2005btv,Daleo:2006xa,Currie:2013vh}
 to compute the NNLO QCD  corrections to several classes of jet production processes in hadron--hadron,
 lepton--hadron and electron--positron collisions.
-In the following, we review the antenna subtraction method in Sect.~\ref{sec:ant}, describe the
-NNLOJET installation and general usage in Sect.~\ref{sec:framework} and the currently available processes in
+It is based on the NNLOJET release paper~\cite{NNLOJET:2025rno}, which should be cited together with the process-specific references (see Sect.~\ref{sec:user:workflow}) when using results obtained with NNLOJET.
+The antenna subtraction method is reviewed in Sect.~\ref{sec:ant}, the
+NNLOJET installation and general usage are described in Sect.~\ref{sec:framework}, and the currently available processes in
 Sect.~\ref{sec:procs}. The detailed usage of NNLOJET is documented through its
 runcard syntax and process workflow in Sections~\ref{sec:runcard}--\ref{sec:user}. The NNLOJET code
-is available on HEPForge: \myurl{http://nnlojet.hepforge.org} and is distributed under the GNU General Public License v3.0.
+is available from the NNLOJET website \myurl{https://nnlojet.github.io} and is distributed under the GNU General Public License v3.0.
 
 
 %--------------------
@@ -670,9 +585,8 @@ standard \textsc{LHAPDF}~\cite{Buckley:2014ana} interface.
 \label{sec:framework:deps}
 %----------
 The NNLOJET code is mainly written in modern Fortran with some modules, dependencies and driver files written in C++ and Python.
-Multi-threading capabilities are supported through \textsc{OpenMP}.
-The NNLOJET installation requires compilers for Fortran/C/C++, a Python 3 interpreter (minimum version 3.10),
-as well as CMake (minimum version 3.18) to be available on the system.
+The NNLOJET installation requires compilers for Fortran/C/C++, a Python 3 interpreter (minimum version 3.10; see the \command{DOKAN_FETCH_PYTHON} option in Sect.~\ref{sec:framework:inst} for systems without it),
+as well as CMake (minimum version 3.24) to be available on the system.
 In addition, \textsc{LHAPDF\,6}~\cite{Buckley:2014ana} must be present, ideally with the \command{lhapdf-config} executable searchable from the \command{\$PATH} of the system. The user is responsible for downloading the necessary PDF sets to be used in the calculation.
 
 
@@ -681,7 +595,7 @@ In addition, \textsc{LHAPDF\,6}~\cite{Buckley:2014ana} must be present, ideally 
 \label{sec:framework:inst}
 %----------
 The source files
-can be downloaded from \myurl{https://nnlojet.hepforge.org} as a tarball, which unpacks into a directory \texttt{nnlojet-X.Y.Z}.
+can be downloaded from \myurl{https://nnlojet.github.io/releases.html} as a tarball, which unpacks into a directory \texttt{nnlojet-X.Y.Z}.
 The following commands are then used to build NNLOJET:
 \begin{lstlisting}[language=commands]
 $ cd nnlojet-X.Y.Z
@@ -693,14 +607,15 @@ $ make install
 \end{lstlisting}
 The compilation can be run on \command{N} cores in parallel with the \command{-jN} optional argument.
 %
-The installation can be customised, by passing additional \command{[options]} to the \command{cmake} command. The syntax is \command{-D <var>=<value>}. The most relevant options are:
+The installation can be customized, by passing additional \command{[options]} to the \command{cmake} command. The syntax is \command{-D <var>=<value>}. The most relevant options are:
 \begin{itemize}
-  \item \command{CMAKE_INSTALL_PREFIX=/path/to/nnlojet}: target directory where to install NNLOJET (default: \command{/usr/local});
+  \item \command{CMAKE_INSTALL_PREFIX=/path/to/nnlojet}: target directory where to install NNLOJET (default: \command{install} inside the source directory, i.e.\ \command{nnlojet-X.Y.Z/install});
   \item \command{CMAKE_BUILD_TYPE=Debug|Release|RelWithDebInfo|MinSizeRel}: build option for NNLOJET (default: \command{Release});
   \item \command{LHAPDF_ROOT_DIR=/path/to/LHAPDF}: CMake will attempt to find the library automatically but the path can be supplied manually;
   \item \command{Python3_ROOT_DIR=/path/to/python}: CMake will attempt to find a python installation automatically but the path can be supplied manually;
   \item \command{DOKAN=ON|OFF}: optionally skip the installation of the \command{nnlojet-run} script (default: \command{ON});
-  \item \command{OPENMP=ON|OFF}: enable OpenMP support (default: \command{OFF}).
+  \item \command{DOKAN_FETCH_PYTHON=ON|OFF}: instead of using a Python interpreter installed on the system, download a self-contained Python~3.12 build during \command{make install} and install it in the \command{dokan-python} subdirectory of the installation directory, where it is only used by the \command{nnlojet-run} workflow (default: \command{OFF}).
+  This is useful on systems that do not provide Python~3.10 or newer.
   % \item \command{PINEAPPL=[ON|OFF]}: enable interpolation grid support using the PineAPPL library~\cite{Carrazza:2020gss,Schwan:2021txc} (default: \command{OFF});
   % \textbf{TG: should be commented out}
   % \item \command{APPLFAST=[ON|OFF]}: enable interpolation grid support using the APPLfast bridge code~\cite{Britzger:2017maj} to interface with APPLgrid~\cite{Carli:2005ji,Carli:2010rw} and/or fastNLO~\cite{Kluge:2006xs,Britzger:2012bs} (default: \command{OFF});
@@ -732,7 +647,7 @@ NNLOJET uses dynamical libraries to load individual processes
 and initializes many parts of the computational setup at runtime.
 As a result, the process to be considered, observable selectors and histograms can be specified directly in the runcard in a flexible way without requiring the re-compilation of the code. Any dimensionful parameter is given in units of $[\GeV]$. Cross sections outputs are in $[\fb]$.
 
-Complete examples for runcards are provided together with reference output on the NNLOJET webpage \myurl{https://nnlojet.hepforge.org/examples.html}.
+Example runcards are provided on the NNLOJET webpage \myurl{https://nnlojet.github.io/examples.html}.
 
 
 %--------------------
@@ -740,13 +655,13 @@ Complete examples for runcards are provided together with reference output on th
 \label{sec:procs}
 %--------------------
 
-The NNLOJET distribution under \myurl{https://nnlojet.hepforge.org} will be updated on a regular basis, especially by
+The NNLOJET distribution under \myurl{https://nnlojet.github.io} will be updated on a regular basis, especially by
 adding new processes. The list of available processes in the current version can be obtained
 by
 \begin{lstlisting}[language=commands]
 $ NNLOJET --listprocs
 \end{lstlisting}
-For version \texttt{v1.0.0} this yields:
+For version \texttt{v1.0.3} this yields:
 \begin{lstlisting}[language=commands,basicstyle=\tiny\ttfamily]
  $ NNLOJET --listprocs
  Available processes up to NNLO accuracy for hadron-hadron colliders:
@@ -775,6 +690,7 @@ For version \texttt{v1.0.0} this yields:
  *      - HTO2E2MUJ : decay to (l1+l1) (l2+l2-);
  *      - HTO2L2NJ  : decay to (l1-nu1b) (l2+nu2);
  *    GJ     : production of a photon plus a jet;
+ *    GJ_frag: production of a photon plus a jet, including photon fragmentation;
  *    GG     : production of two photons;
  *    JJ     : production of two jets;
  Available processes up to NNLO accuracy for electron-positron colliders:
@@ -836,7 +752,7 @@ of the generic NNLOJET infrastructure.
 %----------
 \subsection{Jet production in electron--proton collisions}
 %----------
-Jet production in deeply inelastic electron--proton scattering (DIS) allows to probe aspects of the proton structure that are difficult to assess in inclusive DIS
+Jet production in deeply inelastic electron--proton scattering (DIS) allows one to probe aspects of the proton structure that are difficult to assess in inclusive DIS
 and provides important precision tests of QCD. The implementation of
 $\Pe\Pp\to \mathrm{lepton}+2j$ up to NNLO QCD is described in~\cite{Currie:2017tpe,Niehues:2018was}, including both neutral-current and charged-current DIS.
 It is based on crossings~\cite{Gehrmann:2002zr}  of the $\Pep\Pem\to\,\jets$ matrix
@@ -848,7 +764,7 @@ are part of the NNLOJET infrastructure.
 %----------
 \subsection{Jet production in hadronic collisions}
 %----------
-Jet production is the most ubiqutous QCD process at hadron colliders, probing the basic
+Jet production is the most ubiquitous QCD process at hadron colliders, probing the basic
  $2\to 2$ parton scattering reactions. A number of kinematic distributions can be derived from single-inclusive jet production
 $\Pp\Pp \to j+X$ and from dijet production
 $\Pp\Pp\to 2j$. Their NNLOJET implementation is described
@@ -880,7 +796,7 @@ Only fixed-size cones admit some amount of collinear photon radiation off QCD pa
 fragmentation processes~\cite{Koller:1978kq}.
 The NNLOJET implementation of
 $\Pp\Pp \to \Pgg+X$ and $\Pp\Pp \to \Pgg+1j$ to NNLO QCD with a dynamical isolation cone is described in~\cite{Chen:2019zmr}. Its extension to
-fixed-cone isolation is documented in~\cite{Chen:2022gpk}, employing an empirical
+fixed-cone isolation (process \runcard{GJ_frag}) is documented in~\cite{Chen:2022gpk}, employing an empirical
 parametrization of the photon fragmentation functions~\cite{Bourhis:1997yu}. Di-photon production  $\Pp\Pp \to \Pgg\Pgg$ is currently implemented to NNLO QCD only
 for dynamical cone isolation~\cite{Gehrmann:2020oec}. The matrix elements up to NNLO QCD for both processes are taken
 from~\cite{DelDuca:1999pa,Signer:1995np,Anastasiou:2002zn,Campbell:2014yka}.
@@ -1078,13 +994,14 @@ The currently supported process names (\runcard{<process_name>}) at NNLO can be 
     by $W$-bosons;
   \end{itemize}
   \item \runcard{GJ}: production of photon plus one jet;
+  \item \runcard{GJ_frag}: production of photon plus one jet, including the photon-fragmentation contribution required for fixed-cone isolation (see \runcard{photon_fragmentation} below);
   \item \runcard{GG}: production of  photon pair;
   \item \runcard{JJ}: production of two jets;
   % \item \runcard{VFH}, \runcard{VFHJ}: production of \PH-boson in vector-boson-fusion channel;
   % \item \runcard{VFH2}, \runcard{VFH2J}: production of \PH-boson in vector-boson-fusion channel, with decay mode to $\Pgg$;
   % \item \runcard{VFH3}, \runcard{VFH3J}: production of \PH-boson in vector-boson-fusion channel, with decay mode to $2l+\Pgg$;
   % \item \runcard{VFH4}, \runcard{VFH4J}: production of \PH-boson in vector-boson-fusion channel, with decay mode to $4l$ and $2l2\nu$;
-  \item  \runcard{eeJJ}, \runcard{eeJJJ}: production of up to three jets in electron--position colliders;
+  \item  \runcard{eeJJ}, \runcard{eeJJJ}: production of up to three jets in electron--positron colliders;
   \item \runcard{epLJ}, \runcard{epLJJ}: production of up to two jets in neutral-current lepton-proton collisions, resulting in lepton-plus-jets final states (no distinction is made between leptons and antileptons);
   \item \runcard{epNJ}, \runcard{epNJJ}:  production of up to two jets in charged-current lepton-proton collisions, resulting in neutrino-plus-jets final states;
     \item \runcard{epNbJ}, \runcard{epNbJJ}:  production of up to two jets in charged-current antilepton-proton collisions, resulting in antineutrino-plus-jets final states.
@@ -1100,7 +1017,7 @@ The currently supported options and values for the \runcard{PROCESS} block are l
 
 A collider choice is specified with:
 \begin{itemize}
-  \item \runcard{collider = STR} \textbf{[required]}: using pre-defined collider setups:
+  \item \runcard{collider = STR} \textbf{[required unless both \runcard{beam1} and \runcard{beam2} are set]}: using pre-defined collider setups:
   \begin{itemize}
     \item proton--proton collider: \runcard{PP};
     \item proton--antiproton collider: \runcard{PAP};
@@ -1120,7 +1037,7 @@ A collider choice is specified with:
   \runcard{(blk)CU(/blk)} ($\mathrm{{}^{\scriptscriptstyle64}_{\scriptscriptstyle29}Cu}$),
   \runcard{(blk)AU(/blk)} ($\mathrm{{}^{\scriptscriptstyle197}_{\scriptscriptstyle79}Au}$),
   \runcard{(blk)PB(/blk)} ($\mathrm{{}^{\scriptscriptstyle208}_{\scriptscriptstyle82}Pb}$).
-Setting \runcard{beam1} and \runcard{beam2} will override the \runcard{collider} choice.
+The options are processed in the order in which they appear in the block: \runcard{beam1} and \runcard{beam2} override the \runcard{collider} choice only if they are set after it.
 It is the responsibility of the user to choose a compatible (nuclear) PDF set for each beam in the \runcard{RUN} block described below.
 The centre-of-mass energy is specified for the nucleon--nucleon system.
 In case of an asymmetric beams setup (\runcard{beam1} $\ne$ \runcard{beam2}), NNLOJET will further perform the appropriate longitudinal boost of the hadronic centre-of-mass system.
@@ -1128,12 +1045,14 @@ The collider coordinate system is then chosen such that  \runcard{beam1} is in t
 \end{itemize}
 
 
-The collider energy is provided by setting either one of the following options:
+The collider energy is provided by setting exactly one of the following options \textbf{[required]}:
 \begin{itemize}
-  \item \runcard{sqrts = DBLE} \textbf{[required]}: definition of centre-of-mass energy;
+  \item \runcard{sqrts = DBLE}: definition of centre-of-mass energy;
   \item \runcard{Ebeam1 = DBLE}, \runcard{Ebeam2 = DBLE}: definition of energy of individual beams instead of specifying \runcard{sqrts}, allows for asymmetric collisions.
-Setting  \runcard{Ebeam1} and \runcard{Ebeam2} will override the \runcard{sqrts} value.
+  Both values must be given, as a single \runcard{Ebeam1} or \runcard{Ebeam2} is ignored.
+  This option is not supported for collisions of different nuclear species (e.g.\ \runcard{beam1 = P} and \runcard{beam2 = PB}): use \runcard{sqrts} in this case.
 \end{itemize}
+Specifying both \runcard{sqrts} and \runcard{Ebeam1}, \runcard{Ebeam2} results in an error.
 
 The standard jet reconstruction algorithms are implemented directly in NNLOJET and can be specified with the following options:
 \begin{itemize}
@@ -1156,8 +1075,8 @@ Several optional settings in the \runcard{PROCESS} block are only relevant for s
   \item \runcard{V_NC = STR}: restriction on virtual neutral-current gauge-bosons.
   Options for \runcard{STR}:
   \begin{itemize}
-    \item \runcard{ZGAMMA} (default): both $\PZ$ bosons and photons are allowed in the amplitudes;
-    \item \runcard{GAMMA}: only photons, useful for example in DIS processes;
+    \item \runcard{ZGAMMA}: both $\PZ$ bosons and photons are allowed in the amplitudes (default, except for the processes listed below);
+    \item \runcard{GAMMA}: only photons (default for \runcard{GJ}, \runcard{GJ_frag}, \runcard{GG}, \runcard{epLJ}, and \runcard{epLJJ});
     \item \makebox{\lstinline|Z|}: only $\PZ$ bosons are allowed;
   \end{itemize}
   \item \runcard{L_NC = STR}: decay mode of $\PZ$ bosons decay to leptons. Values:
@@ -1236,18 +1155,31 @@ The isolation of photons and leptons is defined using the following options:
   \end{itemize}
   \item \runcard{photon_recomb = DBLE}: angular distance $R$ below which two photons are recombined;
   \item \runcard{photon_fragmentation = STR}:
-  definition of photon fragmentation setup. The parameteter specifies the parametrization of the photon fragmentation functions:
+  definition of photon fragmentation setup. The parameter specifies the parametrization of the photon fragmentation functions:
   \begin{itemize}
     \item \runcard{ALEPH}: a simple parametrization obtained from a one-parameter fit by ALEPH~\cite{ALEPH:1995zdi};
     \item \runcard{BFG0}, \runcard{BFGPERT}: BFG0~\cite{Bourhis:1997yu};
     \item \runcard{BFG1}, \runcard{BFGI}: BFGI~\cite{Bourhis:1997yu};
     \item \runcard{BFG2}, \runcard{BFGII}: BFGII~\cite{Bourhis:1997yu}.
   \end{itemize}
+  The fragmentation contribution is only available for \runcard{PROCESS GJ_frag}: using this option with \runcard{GJ} or \runcard{GG} results in an error.
+  Without this option, \runcard{GJ_frag} is equivalent to \runcard{GJ}.
+  The fragmentation contribution enters from NLO onwards, such that LO predictions do not depend on the fragmentation setup.
+
+  \textbf{Note:} isolation prescriptions that admit collinear photon radiation off QCD partons, such as fixed-cone isolation, are infrared safe only if the fragmentation contribution is included.
+  For \runcard{GJ} with fixed-cone isolation, use \runcard{PROCESS GJ_frag} together with \runcard{photon_fragmentation}; \runcard{GG} is restricted to dynamical isolation cones.
+  NNLOJET does not check this: a fixed-cone isolation without fragmentation runs without warning, but the result depends on the technical cutoff \runcard{tcut}.
+\end{itemize}
+
+The longitudinal polarization of the incoming lepton beam can be set for DIS and electron--positron processes:
+\begin{itemize}
+  \item \runcard{pol = DBLE}: polarization $P$ of the incoming (electron) lepton beam, with $P=-1$ ($P=+1$) for a purely left-handed (right-handed) beam (default: 0.0).
+  The left- and right-handed couplings of the lepton are weighted by $(1-P)$ and $(1+P)$, respectively, such that the polarization only affects contributions from $\PZ$-boson exchange: it has no effect for photon exchange only, which is the default for the neutral-current DIS processes (see \runcard{V_NC} above).
+  The polarization is currently not applied to charged-current DIS processes (\runcard{epNJ}, \runcard{epNJJ}, \runcard{epNbJ}, \runcard{epNbJJ}).
 \end{itemize}
 
 Finally, several \runcard{PROCESS} settings are relevant only for DIS:
 \begin{itemize}
-  \item \runcard{pol = DBLE}: polarization fraction of incoming lepton beam (default: 0.0);
   \item \runcard{lab_ordereta = BOOL}: a flag to order jets in the laboratory frame in $\eta$ (default: \runcard{.false.});
   \item \runcard{dis_eventshapes = DBLE}: minimum value of hadronic energy in an event for DIS event shapes (default: 0.0);
   \item \runcard{eprc = BOOL}: switch to use a running electromagnetic coupling evaluated at the scale $Q^2$ (default: \runcard{.false.});
@@ -1294,7 +1226,7 @@ The options are:
   For asymmetric colliders, separate PDFs can be specified for each beam by instead providing
   \runcard{PDF1} and \runcard{PDF2} individually.
   The optional \runcard{<member> = INT} parameter specifies the PDF member. It defaults to \runcard{(lit)0(/lit)}, i.e.\ the central member of the PDF set. Note that the PDF is required also for electron-positron collisions, for the running of $\alphas$;
-  \item \runcard{iseed = INT}: specification of the seed for the random number generator (default: $1$).;
+  \item \runcard{iseed = INT}: specification of the seed for the random number generator (default: $1$);
   \item \runcard{warmup = <ncall>[<niter>]}: specification of warmup run settings. \runcard{<ncall> = INT} indicates the number of integrand evaluations per iteration and \runcard{<niter> = INT} the number of iterations.
     Instead of \runcard{<niter>}, it is also possible to specify \runcard{auto}, which will automatically distribute the total number of \runcard{<ncall>} evaluations of the integrand into a staggered batch of iterations
     (at least one of \runcard{warmup} or \runcard{production} needs to be specified);
@@ -1317,7 +1249,7 @@ They are in general only intended for expert users. The following  optimization 
   \item \runcard{angular_average = BOOL}: switch to average over azimuthal angle rotations in unresolved regions, required to make antenna subtraction terms strictly local (default: \runcard{.true.});
   \item \runcard{cache_kinematics = BOOL}: switch to cache all kinematics of mapped momentum sets (default: \runcard{.false.});
   \item \runcard{scale_coefficients = BOOL}: switch to internally use a decomposition of weights into scale coefficients of scale logarithms. Necessary for scale overrides (default: \runcard{.false.});
-  \item \runcard{multi_channel = <N>}: option for multi-channel adaption over individual channels. For the definition of channels, see~\ref{sec:runcard:channels}. The parameter \runcard{<N>} is of type \runcard{INT}. If \runcard{<N>} is $0$, every existing channel is evaluated in each sampled phase-space point. Multi-channeling is activated by selecting a non-zero \runcard{<N>}, leading to a selective evaluation of different channels by distributing events among them. An importance sampling is applied by evaluating those channels more often which have a larger contribution to the cross section. The strategy for dividing the channels into groups is determined by the value of \runcard{<N>}. If \runcard{<N>} is positive, channels will be grouped such that every phase-space point will evaluate a subset of \runcard{<N>} channels. If \runcard{<N>} is negative, the total number of groups is specified, i.e.\ the integrator will attempt to divide active channels into $|$\runcard{<N>}$|$ equal-sized groups (default $0$);
+  \item \runcard{multi_channel = <N>}: option for multi-channel adaption over individual channels. For the definition of channels, see~\ref{sec:runcard:channels}. The parameter \runcard{<N>} is of type \runcard{INT} or \runcard{BOOL}. By default, multi-channeling is switched off and every existing channel is evaluated in each sampled phase-space point. Multi-channeling is activated by selecting \runcard{<N>}, leading to a selective evaluation of different channels by distributing events among them. An importance sampling is applied by evaluating those channels more often which have a larger contribution to the cross section. The strategy for dividing the channels into groups is determined by the value of \runcard{<N>}. If \runcard{<N>} is positive, channels will be grouped such that every phase-space point will evaluate a subset of \runcard{<N>} channels; \runcard{.true.} is equivalent to $1$, i.e.\ a single channel per phase-space point. If \runcard{<N>} is negative, the total number of groups is specified, i.e.\ the integrator will attempt to divide active channels into $|$\runcard{<N>}$|$ equal-sized groups. The values $0$ and $-1$ are invalid and result in an error; multi-channeling can be explicitly switched off with \runcard{.false.} (default: \runcard{.false.});
    % \item \runcard{match_obs = BOOL/DBLE}: switch for observable matching feature. In case value is \runcard{BOOL}, it switches on or off using the default threshold; in case value is \runcard{DBLE}, it switches on using the value as the threshold (default: \runcard{.false.});
   \item \runcard{lips_reduce = BOOL}: switch for the reduced phase-space mode, a variant of the phase-space generator that exploits the permutation symmetries of a specific process (default: \runcard{.false.}).
 \end{itemize}
@@ -1402,12 +1334,12 @@ The attributes of particle \runcard{<particle>} are set with the syntax \runcard
 \runcard{<particle>} may assume any acronym from Table~\ref{tab:ParticleAcronyms} as its value. The possible attributes are listed in the following, with the default value taken from \cite{ParticleDataGroup:2018ovx}:
 \begin{itemize}
   \item \runcard{mass[<particle>] = DBLE}: the mass of the particle, which can be set for
-  the massive particles in the Standard Model and the proton.
-  The mass values correspond to the mass scheme defined below;
+  the massive particles in the Standard Model and the proton;
   \item \runcard{width[<particle>] = DBLE}: the decay width of the particle.
   $\PZ$, $\PW$, $\PH$ and top quark are supported.
-  The widths correspond to the scheme defined below.
 \end{itemize}
+The masses and widths of the $\PZ$ and $\PW$ bosons are interpreted as on-shell values and are converted internally to the mass scheme selected with \runcard{scheme[MV]} (see below).
+Pole-scheme values can be provided instead with \runcard{mass[Z,POLE]} and \runcard{mass[W,POLE]}, in which case the corresponding width is also interpreted as a pole-scheme value.
 Further parameters and prescriptions can be set as follows:
 \begin{itemize}
   \item \runcard{hard_photon_alpha0 = BOOL}: switch to use $\alpha_0$ as the electroweak coupling for resolved photons in photon-production processes (default: \runcard{.false.});
@@ -1419,23 +1351,22 @@ Further parameters and prescriptions can be set as follows:
     \begin{itemize}
       \item \runcard{OS} (default): on-shell scheme;
       \item \runcard{POLE}: pole scheme;
-      \item \runcard{MSBAR}: $\overline{\mathrm{MS}}$-scheme;
     \end{itemize}
     \item \runcard{GV}: define the width schemes for electroweak gauge bosons.
     Possible values are:
     \begin{itemize}
       \item \runcard{NWA}: for the narrow-width approximation;
-      \item \runcard{CMS}: for complex-mass scheme;
+      \item \runcard{CMS}: for complex-mass scheme (implies the pole mass scheme);
       \item \runcard{NAIVE} (default): for naive fixed-width scheme;
-      \item \makebox{\lstinline|RUN|}: for running on-shell scheme;
-      \item \runcard{POLE}: for pole scheme;
+      \item \makebox{\lstinline|RUN|}: for running on-shell scheme (implies the on-shell mass scheme);
+      \item \runcard{POLE}: equivalent to \runcard{scheme[MV] = POLE};
     \end{itemize}
     \item \runcard{ALPHA}: the electroweak coupling prescription.
     Possible values are:
     \begin{itemize}
       \item \runcard{GMU} (default): $G_\mu$ scheme, derived from the Fermi constant
       and the  $\PZ$ and $\PW$ masses (override default value with \runcard{GF = DBLE});
-      \item \runcard{FIX}: fixed scheme (override default value with \runcard{alpha = DBLE});
+      \item \runcard{FIX}: fixed scheme, with the value set by \runcard{alpha = DBLE} (required, as there is no default value);
       \item \makebox{\lstinline|ALPHA0|}: $\alpha_0$ scheme (override default value with \runcard{alpha0 = DBLE});
       \item \makebox{\lstinline|ALPHAMZ|}: $\alpha(M_\PZ)$ scheme (override default value with \runcard{alphaMZ = DBLE});
     \end{itemize}
@@ -1454,7 +1385,7 @@ Further parameters and prescriptions can be set as follows:
 \subsubsection{Selectors block}
 \label{sec:runcard:selectors}
 %----------
-In NNLOJET, two types of selection criteria are distinguished: object-level and event-level criteria. Object-level criteria may be used to impose conditions on the reconstructed objects, i.e.\ jets and photons. For example, they allow to select jets with a minimum transverse momentum or within a specific rapidity range. Any object that does not fulfill these conditions is omitted from the event record.
+In NNLOJET, two types of selection criteria are distinguished: object-level and event-level criteria. Object-level criteria may be used to impose conditions on the reconstructed objects, i.e.\ jets and photons. For example, they allow one to select jets with a minimum transverse momentum or within a specific rapidity range. Any object that does not fulfill these conditions is omitted from the event record.
 
 Event-level criteria define which event candidates should be used to calculate cross sections and fill histograms. If an event-level criterion is not fulfilled, the entire event candidate is discarded.
 Typical examples are a minimum number of jets per event, additional constraints on the leading jet, or constraints on leptons.
@@ -1569,7 +1500,7 @@ HISTOGRAM_SELECTORS
 END_HISTOGRAM_SELECTORS
 \end{lstlisting}
 with the selector syntax defined in Sect.~\ref{sec:runcard:selectors} but without the support of \runcard{OR} blocks.
-This allows to generate multi-differential distributions in a flexible way as follows:
+This allows one to generate multi-differential distributions in a flexible way as follows:
 \begin{lstlisting}[language=nnlojet]
 ptz > ptz_bin1 nbins=75 min=0 max=150
 HISTOGRAM_SELECTORS
@@ -1602,7 +1533,7 @@ one has to further divide the histogram contents by the bin-width for $y_{\PZ}\i
 The way invalid observables (see Sect.~\ref{sec:runcard:obs} for the definition) are treated within the histogram selectors deserves special care.
 Once an observable is used in a \runcard{select} or \runcard{reject} statement within the \runcard{HISTOGRAM_SELECTORS} block, it is \emph{implicitly assumed} that it must be valid for all events that are considered for the histogram filling.
 This means that if an invalid observable is encountered for such a specification, the weight associated with that event is discarded in the accumulation of the histogram.
-If this is not the desired behaviour, it is instead possible to use the \runcard{select_if_valid} or \runcard{reject_if_valid} specifications that allow to ignore the selector in case the observable is evaluated with an invalid attribute.
+If this is not the desired behaviour, it is instead possible to use the \runcard{select_if_valid} or \runcard{reject_if_valid} specifications that allow one to ignore the selector in case the observable is evaluated with an invalid attribute.
 
 % The way invalid observables (see Sect.~\ref{sec:runcard:obs} for the definition) are treated within the histogram selectors can be controlled with an optional setting
 % \begin{lstlisting}[language=nnlojet]
@@ -1665,12 +1596,18 @@ END_SCALES
 \end{lstlisting}
 and requires at least one scale specification to be present.
 The first entry will be considered the central scale that is also used for the \textsc{Vegas} grid adaption.
-Up to six additional scale specifications can be supplied.
+Up to 14 additional scale specifications can be supplied, i.e.\ at most 15 in total.
 A scale specification constitutes a line in the block that specifies the factorization scale $\mu_F$ (\runcard{muF}) and the renormalization scale $\mu_R$ (\runcard{muR})
 \begin{lstlisting}[language=nnlojet]
 muF = <sclF>  muR = <sclR>
 \end{lstlisting}
-In case a process that contains a fragmentation function is run, the associated factorization scale ($\mu_A$) can be set separately using a pair \runcard{muF = [<sclF>,<sclA>]}, which otherwise will default to $\mu_A = \mu_F$ in case only a single scale is specified.
+In case a process that contains a fragmentation function is run, the associated fragmentation scale ($\mu_A$) can be set separately using a pair
+\begin{lstlisting}[language=nnlojet]
+muF = [<sclF>,<sclA>]  muR = <sclR>
+\end{lstlisting}
+which otherwise will default to $\mu_A = \mu_F$ in case only a single scale is specified.
+This is currently the case only for \runcard{GJ_frag} with the \runcard{photon_fragmentation} option, see Sect.~\ref{sec:runcard:proc}.
+The pair syntax results in an error if no fragmentation contribution is active, and it cannot be combined with the \runcard{scale_coefficients} option of the \runcard{RUN} block.
 The scale \runcard{<scl>} can be set in two ways:
 \begin{itemize}
   \item fixed scale: \runcard{<scl> = DBLE} in units of $[\GeV]$;
@@ -1689,14 +1626,17 @@ Therefore, the information provided here is intended for expert users and/or to 
 
 The \runcard{CHANNELS} block specifies all the channels to be computed during the run by giving a list of identifiers. The \textsc{Vegas} integrand is defined as the sum of the channels specified in this block (optionally grouped according to the value of the \runcard{multi_channel} flag, see Sect.~\ref{sec:runcard:run}).
 The process-id number associated with a given channel can be found in the respective \texttt{driver/process/XYZ/selectchannelXYZ.f} source file of the associated process \texttt{XYZ}.
+They can also be listed, grouped by contribution and parton luminosity, with \command{NNLOJET --listlumi <process_name>}.
 In addition, the following abbreviations are defined to simplify the specification:
 \begin{itemize}
-  \item \runcard{ALL};
-  \item \runcard{LO}, \runcard{NLO}, \runcard{NNLO};
-  \item \runcard{V}, \runcard{R};
-  \item \runcard{VV}, \runcard{RV}, \runcard{RR}, \runcard{RRa}, \runcard{RRb}.
+  \item \runcard{ALL}: all channels of the process;
+  \item \runcard{LO}: all Born-level channels;
+  \item \runcard{V}, \runcard{R}: all channels of the one-loop and real-emission contributions at NLO;
+  \item \runcard{VV}, \runcard{RV}, \runcard{RR}, \runcard{RRa}, \runcard{RRb}: all channels of the double-virtual, real--virtual and double-real contributions at NNLO.
 \end{itemize}
-The suffices \texttt{a} and \texttt{b} for the double-real (\runcard{RR}) contribution only exist for specific processes and correspond to a separation of the phase space into two disjoint parts with optimized sampling strategies.
+There are no \runcard{NLO} or \runcard{NNLO} abbreviations: a complete NLO calculation, for example, is obtained by listing \runcard{LO R V}.
+The suffixes \texttt{a} and \texttt{b} for the double-real (\runcard{RR}) contribution only exist for specific processes and correspond to a separation of the phase space into two disjoint parts with optimized sampling strategies; for all other processes, \runcard{RRa} and \runcard{RRb} result in an error.
+The same suffix can be appended to the process id of an individual double-real channel to select one of the two regions.
 The general syntax for the channel block is as follows:
 \begin{lstlisting}[language=nnlojet]
 CHANNELS region = STR
@@ -1757,7 +1697,7 @@ The main results are provided in the form of histogram files that are described 
 
 Every NNLOJET calculation (or \textit{run}) is associated with a directory that contains all the necessary input and configuration files as well as the intermediate output and the final result.
 The \command{nnlojet-run} workflow is designed to manage the creation of the run directory, the execution of the NNLOJET core executable, and the retrieval of the final results in a user-friendly way.
-To this end, the workflow provides four separate sub-commands: \command{init}, \command{config}, \command{submit}, and \command{finalize}, which are described in the following.
+To this end, the workflow provides the main sub-commands \command{init}, \command{config}, \command{submit}, and \command{finalize}, as well as the auxiliary sub-commands \command{doctor} and \command{signal}, which are described in the following.
 A short description of the commands and available options can be displayed by adding the \command{--help} command line argument:
 \begin{lstlisting}[language=commands]
 $ nnlojet-run --help
@@ -1789,14 +1729,16 @@ Subsequently, the user will be prompted to set several configuration options tha
   It is also possible to restrict the calculation to only a specific coefficient, \command{(key)nnlo(/key)=(key)lo(/key)+(key)nlo_only(/key)+(key)nnlo_only(/key)}.
   (default: \command{(key)nnlo(/key)})
   \item \command{(key)target-rel-acc(/key) = (lit)DBLE(/lit)}:
-  specifies the desired relative accuracy on the total cross section
-  evaluated with the chosen fiducial cuts and for the specified \command{(key)order(/key)}.
+  specifies the desired relative accuracy of the calculation at the chosen \command{(key)order(/key)}.
+  The accuracy estimate takes into account both the total cross section evaluated with the chosen fiducial cuts and the histograms:
+  for each part of the calculation, the relative uncertainty is taken as the geometric mean of the relative uncertainty of the total cross section and the largest relative uncertainty among the histograms integrated over all their bins.
+  This ensures that also the differential distributions are adequately sampled.
   While the specification of a \runcard{REWEIGHT} function can be introduced to bias the phase-space sampling, the target accuracy is always defined with respect to the unweighted cross section.
   (default: \command{(lit)0.01(/lit)})
   \item \command{(key)job-max-runtime(/key) = (lit)STR(/lit)|(lit)DBLE(/lit)}:
   specifies the maximum runtime for a single NNLOJET execution or a job on the cluster.
   The format is either a time interval specified with units (s, m, h, d, w), e.g.\ \command{(lit)1h 30m(/lit)}, or a floating point number in seconds.
-  (default: \command{(lit)1h(/lit)})
+  (default: \command{(lit)1h 10m(/lit)}, i.e.\ \command{(lit)4200(/lit)} seconds)
   \item \command{(key)job-fill-max-runtime(/key) = (lit)yes(/lit)|(lit)no(/lit)}:
   specifies if the workflow should attempt to exhaust the maximum runtime that was set for each NNLOJET execution.
   This option is intended to fully utilize the wallclock time limit of cluster queues.
@@ -1807,18 +1749,18 @@ Subsequently, the user will be prompted to set several configuration options tha
   (default: \command{(lit)100(/lit)})
   \item \command{(key)jobs-max-concurrent(/key) = (lit)INT(/lit)}:
   specifies the maximum number of NNLOJET executions that can be run simultaneously. If cluster submission is selected, this option specifies the maximum number of jobs that are simultaneously submitted to the cluster.
-  (default: \command{(lit)10(/lit)})
+  (default: \command{(lit)10(/lit)}, limited to the number of available CPU cores for local execution)
 \end{itemize}
 If a cluster submission is selected, the user will be prompted to provide additional settings required for an execution on the respective cluster type:
 \begin{itemize}
   \item \command{(key)poll-time(/key) = (lit)STR(/lit)|(lit)DBLE(/lit)}:
   specifies the interval in which the scheduler is queried for an update on the status of the submitted jobs.
   The format is either a time interval specified with units (s, m, h, d, w), e.g.\ \command{(lit)1h 30m(/lit)}, or a floating point number in seconds.
-  (default: 10\% of the \command{(key)job-max-runtime(/key)})
+  (default: 10\% of the \command{(key)job-max-runtime(/key)}, but at least 10\,s)
   \item \command{(key)submission-template(/key) = (lit)INT(/lit)} (index from a list displayed to the user):
   the job submission on a cluster relies on a submission script for the job scheduler.
   The workflow provides a set of built-in submission templates that can be selected by the user.
-  The chosen template will be copied as a file \command{<cluster>.template} to the run directory and can be modified to any specific needs.
+  The chosen template will be copied to the run directory under its original file name (e.g.\ \command{htcondor.template}) and can be modified to any specific needs.
   Note that it is up to the user to ensure that the time limits set by the submission script, e.g.\ as imposed by a wallclock time limit of special queues of the cluster, are consistent with the \command{(key)job-max-runtime(/key)} setting.
 \end{itemize}
 All configurations are stored in the \command{config.json} file inside the run directory, however, it is strongly advised against modifying this file manually.
@@ -1841,6 +1783,16 @@ A complete list of option overrides with a short description is provided via
 \begin{lstlisting}[language=commands]
 $ nnlojet-run submit --help
 \end{lstlisting}
+In addition to the configuration settings, the following options control a single submission:
+\begin{itemize}
+  \item \command{--channels <ch1> <ch2> ...}: only run the listed channels; a channel is identified by its label as given by \command{NNLOJET --listlumi <process_name>} (e.g.\ \command{LO_1} or \command{RRa_3}, corresponding to row 1 of the LO column and row 3 of the RRa column of the live monitor), while the name of a contribution selects all of its channels (e.g.\ \command{RV});
+  \item \command{--skip-channels <ch1> <ch2> ...}: exclude the listed channels from the submission, with the same syntax;
+  \item \command{--no-warmup}: accept the existing \textsc{Vegas} grids and skip the quality checks of the warmup phase (parts without any completed warmup still run a single warmup step);
+  \item \command{--warmup}: re-open the warmup phase for all parts whose grids do not fulfill the quality criteria with the current settings;
+  \item \command{--live-monitor}, \command{--no-live-monitor}: switch the live monitor of Fig.~\ref{fig:workflow_table} on or off;
+  \item \command{--log-level debug|info|warn|error|critical}: verbosity of the logging output;
+  \item \command{--local-cores <N>}: maximum number of CPU cores used on the local machine.
+\end{itemize}
 
 Once the \command{submit} sub-command is executed, the workflow is started and the process remains active for the entirety of the calculation, spawning sub-processes to execute the core \command{NNLOJET} program.
 The full calculation is divided into separate components represented by the individual lines of Eqs.~\eqref{eq:NLOsub} and \eqref{eq:NNLOsub} and further decomposed into independent partonic luminosities.
@@ -1852,29 +1804,31 @@ As both the warmup and the pre-production stages are necessary to proceed to the
 During the main production stage, on the other hand, the workflow will continuously dispatch new jobs in an attempt to exhaust the specified concurrent resource limits and accumulate results until either the target accuracy is reached or the maximum number of jobs is exhausted.
 Upon termination of all jobs, a summary of the calculation is given by printing the final cross section number with its associated uncertainty.
 In case the target accuracy was not reached with the allocated resources, an estimate of the number of additional jobs required to reach the requested accuracy is provided.
-The final results of the calculation are saved to \command{<run-path>/results/final}.
+The final results of the calculation are saved to \command{<run-path>/result/final}.
 %
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\textwidth]{dokan_monitor.png}
   \caption{
     Example of the graphical interface to monitor the status of the calculation.
-    Each column (LO, R, V, RR, RV, VV) represents an active component of the calculation.
+    Each column (LO, R, V, RR, RV, VV) represents an active component of the calculation; for processes with a separation of the double-real phase space, the RR column is split into RRa and RRb.
     The indexed rows represent independent luminosity channels.
-    In each cell of the table, the phase of calculation is indicated: warmup ("WRM") or production ("PRD").
-    The number $n_A$ of active jobs is indicated as \lstinline[mathescape]!A[$n_A$]!, which includes both pending and actively running jobs, while the number $n_D$ of completed jobs is indicated as \lstinline[mathescape]!D[$n_D$]!.
-    In case of unsuccessful NNLOJET executions, the cell will additionally include an entry \lstinline[mathescape]!F[$n_F$]!, indicating the number of failed jobs $n_F$.
+    In each cell of the table, the phase of calculation is indicated: warmup (``WRM'') or production (``PRD''), highlighted in bold while jobs of the current submission are running.
+    A part that cannot receive further jobs, e.g.\ after repeated failures or because a single job would exceed the \command{(key)job-max-runtime(/key)}, is flagged as stuck (``STK'').
+    The entry \texttt{A[}$n_R$\texttt{/}$n_A$\texttt{]} indicates the number $n_R$ of running jobs of the current submission and the number $n_A$ of active jobs, which includes both pending and actively running jobs, while the number $n_D$ of completed jobs is indicated as \texttt{D[}$n_D$\texttt{]}.
+    In case of unsuccessful NNLOJET executions, the cell will additionally include an entry \texttt{F[}$n_F$\texttt{]}, indicating the number of failed jobs $n_F$.
+    The title of the table (not shown) displays the current estimate of the cross section together with a legend.
   }
   \label{fig:workflow_table}
 \end{figure}
 %
 During the workflow execution, a summary table together with logging information will be displayed to the user, see Fig.~\ref{fig:workflow_table}, which is updated in real-time as the jobs are submitted and completed.
 
-As the \command{submit} command continuously monitors running jobs and dispatches new ones, it is preferrable to keep it running for the entire duration of the calculation. If necessary, it can be stopped by pressing \texttt{Ctrl+C} and re-launched at a later time. In this case, the calculation will resume from the last saved state. Jobs that are already submitted to the cluster will continue to run.
+As the \command{submit} command continuously monitors running jobs and dispatches new ones, it is preferable to keep it running for the entire duration of the calculation. If necessary, it can be stopped by pressing \texttt{Ctrl+C} and re-launched at a later time. In this case, the calculation will resume from the last saved state. Jobs that are already submitted to the cluster will continue to run.
 If the previous execution terminated exceptionally, e.g.\ due to a lost \command{ssh} connection, the workflow will automatically attempt to recover the state and prompt the user how to proceed with the resurrection of previously active jobs.
 %Multiple instances of \command{nnlojet-run} with the same \command{<run-path>} should not be run in parallel.
 
-Inbetween executions of \command{submit}, the settings of a run can be modified, see the \command{config} sub-command below. This is especially useful to increase the target accuracy, or to increase the maximal number of jobs, in case too few where initially specified. It is also possible to change the perturbative order in this way, e.g.\ to compute the NNLO corrections to a run that was previously calculated to NLO.
+In between executions of \command{submit}, the settings of a run can be modified, see the \command{config} sub-command below. This is especially useful to increase the target accuracy, or to increase the maximal number of jobs, in case too few were initially specified. It is also possible to change the perturbative order in this way, e.g.\ to compute the NNLO corrections to a run that was previously calculated to NLO.
 
 
 \subsubsection{\texorpdfstring{\command{finalize}}{finalize}}
@@ -1887,12 +1841,12 @@ It should be noted that the same combination procedure is also triggered at the 
 
 The \command{finalize} sub-command facilitates a manual trigger to perform a re-combination of results with changed internal parameters of the merging algorithm.
 The main purpose of the merging algorithm is to combine the partial results of different parts of the calculation into a final prediction and to mitigate the impact from outliers.
-Potential issues pertaining to the treatment of outliers, as well as the approach employed in our implementation are presented in Ref.~\cite{Gehrmann-DeRidder:2016ycd}.
+Potential issues pertaining to the treatment of outliers, as well as the general approach employed in our implementation, are presented in Ref.~\cite{Gehrmann-DeRidder:2016ycd}.
 The underlying algorithm is controlled by a set of parameters that have sensible defaults but can also be overridden by the user.
 This is useful to check if the combine step is potentially introducing a systematic bias as well as to optimize the combination to obtain the best possible result from the raw data.
 The merging proceeds in steps with a dynamical termination condition, which are applied for each histogram separately on a \emph{bin-by-bin} basis:
 \begin{enumerate}
-  \item trim: apply an outlier-rejection procedure based on the inter-quartile-range to discard data points which are identified as severe outliers;
+  \item trim: apply an outlier-rejection procedure based on the median absolute deviation to discard data points which are identified as severe outliers;
   \item $k$-scan: on the trimmed dataset, merge pairs of (pseudo-)jobs in an unweighted manner into a new pseudo-job, which is statistically equivalent to running a single job with the combined statistics;
   \item weighted combination: all pseudo-jobs are merged using a weighted average to further suppress outliers and the result is stored;
   \item repeat steps 2 \& 3 until \makebox{\lstinline!nsteps!} results from weighted combinations are accumulated;
@@ -1903,24 +1857,26 @@ The core strategy is to combine as many individual jobs into pseudo-jobs as nece
 The parameters controlling the trimming step are:
 \begin{itemize}
   \item \command{(key)trim-threshold(/key) = (lit)DBLE(/lit)}:
-  a threshold value for the distance from the median in units of the inter-quartile-distance beyond which a data point will be considered an outlier and is discarded.
+  a threshold value for the distance from the median beyond which a data point will be considered an outlier and is discarded.
+  The distance is measured in units of a robust estimate of the standard deviation obtained from the median absolute deviation, which is determined separately for the data points below and above the median to account for asymmetric distributions.
+  The distance is further weighted by the statistics of the individual job relative to the average, such that a deviation is more significant for jobs with a larger number of events.
   Larger values for this parameter reduce the number of data points that are discarded.
-  (default = \command{(lit)3.5(/lit)})
+  (default = \command{(lit)8(/lit)})
   \item \command{(key)trim-max-fraction(/key) = (lit)DBLE(/lit)}:
-  a safeguard on the maximal fraction of data points that are allowed to be trimmed away.
-  For each bin in violation of this condition, its threshold value is dynamically increased until the ratio of trimmed data in that bin falls below this value.
-  (default = \command{(lit)0.01(/lit)})
+  a safeguard on the maximal fraction of data points that are allowed to be trimmed away in each bin.
+  Data points are discarded in order of decreasing distance from the median until either the threshold or this fraction is reached.
+  (default = \command{(lit)0.007(/lit)})
 \end{itemize}
 The termination condition of identifying a plateau (the $k$-scan) is controlled by the following parameters:
 \begin{itemize}
   \item \command{(key)k-scan-nsteps(/key) = (lit)INT(/lit)}:
-  the number of pair-combination steps across which the pleateau is checked.
-  (default: \command{(lit)2(/lit)})
+  the number of pair-combination steps across which the plateau is checked.
+  (default: \command{(lit)3(/lit)})
   \item \command{(key)k-scan-maxdev-steps(/key) = (lit)DBLE(/lit)}:
   the tolerance for the plateau condition in units of the standard deviation.
   Across the last \command{(key)k-scan-nsteps(/key)} steps of the $k$-scan, require that all points are mutually compatible within this tolerance.
   Note that the default value is smaller than 1 as the individual points from the $k$-scan are determined from the \emph{same} dataset and thus are strongly correlated.
-  (default = \command{(lit)0.5(/lit)})
+  (default = \command{(lit)0.4(/lit)})
 \end{itemize}
 The default values for this parameter can be set using the \command{config} sub-command described below.
 Alternatively, these options can also be overridden temporarily for a single \command{finalize} step by passing the desired settings as options, e.g.
@@ -1929,6 +1885,12 @@ $ nnlojet-run finalize <run-path> --trim-threshold 5 \
   --k-scan-nsteps 3 --k-scan-maxdev-steps 0.1
 \end{lstlisting}
 which is documented in the corresponding help output: \command{nnlojet-run finalize --help}.
+Further options of the \command{finalize} sub-command are:
+\begin{itemize}
+  \item \command{--skip-grids}: skip the combination of interpolation grids, which can take a substantial amount of time;
+  \item \command{--local-cores <N>}: maximum number of CPU cores used for the merging;
+  \item \command{--reset}: remove all merged results (the \command{result} directory) and mark all jobs as not merged, such that the next \command{finalize} or \command{submit} recombines all results from scratch.
+\end{itemize}
 
 
 \subsubsection{\texorpdfstring{\command{config}}{config}}
@@ -1949,6 +1911,23 @@ $ nnlojet-run config <run-path> --advanced
 which provides, e.g.\ the possibility to change the seed offset of the workflow.
 
 
+\subsubsection{\texorpdfstring{\command{doctor}}{doctor} and \texorpdfstring{\command{signal}}{signal}}
+%
+The \command{doctor} sub-command checks the consistency between the database of a run directory and the job directories stored on disk, and repairs it where possible:
+\begin{lstlisting}[language=commands]
+$ nnlojet-run doctor <run-path> [--scan-dir]
+\end{lstlisting}
+Jobs in the database whose directories no longer exist can be removed, and the status of the remaining jobs is updated from their output.
+With the optional \command{--scan-dir} argument, the job directories are additionally re-scanned for output files.
+This can be useful after an abnormal termination of the workflow or if job directories were modified manually.
+
+The \command{signal} sub-command sends a signal to a workflow that is currently running on the same run directory:
+\begin{lstlisting}[language=commands]
+$ nnlojet-run signal <run-path> merge
+\end{lstlisting}
+Currently, the only available signal is \command{merge}, which requests an immediate merge of all completed jobs, such that intermediate results can be inspected while the calculation is still running.
+
+
 \subsubsection{Run directory}
 %
 The run directory is structured as follows:
@@ -1958,12 +1937,14 @@ The run directory is structured as follows:
   \item \command{db.sqlite}: a database file that contains the status of the run (process and job information);
   \item \command{log.sqlite}: a database file that contains the logging information of the submission;
   \item \command{template.run}: the template runcard for the calculation;
-  \item \command{raw} directory: contains the raw output of the NNLOJET runs saved in two subdirectories (\command{warmup}, \command{production}) with the individual job results;
-  \item \command{results} directory: contains the final results of the calculation;
+  \item \command{<cluster>.template}: the job-submission template in case of a cluster execution policy;
+  \item \command{tmp} directory: the output of the short test run performed by \command{init} to validate the runcard;
+  \item \command{raw} directory: contains the raw output of the NNLOJET runs saved in two subdirectories (\command{warmup}, \command{production}) with the individual job results, as well as one HDF5 file \command{<part>.hdf5} per part of the calculation that collects the job results for the merging;
+  \item \command{result} directory: contains the results of the calculation;
   \begin{itemize}
-    \item \command{final} directory: contains the final results in the form of data files \command{<order>.<obs>.dat} for all complete orders;
+    \item \command{final} directory: contains the final results in the form of data files \command{<order>.<obs>.dat} for all complete orders, with the order in lower case (e.g.\ \command{nnlo.cross.dat}, \command{nnlo_only.cross.dat});
     \item \command{merge} directory: contains the result of the currently active order;
-    \item \command{parts} directory: all intermediate combined results separately for each part of the calculation;
+    \item \command{part} directory: all intermediate combined results separately for each part of the calculation;
   \end{itemize}
 \end{itemize}
 The file format of the histogram data files is described below in Sect.~\ref{sec:user:histo}.
@@ -1980,6 +1961,45 @@ The direct execution of the core \command{NNLOJET} executable produces output fi
   \item Histogram files: \\ \command{<proc>.<run>.<cont>.<obs>.s<seed>.dat};
 \end{itemize}
 where \command{<proc>} denotes the process name, \command{<run>} the run name, \command{<seed>} the seed number, \command{<cont>} the contribution (LO, R, V, \ldots), and \command{<obs>} the observable name.
+
+Independent runs with different seeds, as well as the different contributions, can be combined into final results with the \command{nnlojet-merge} command, which is installed together with \command{nnlojet-run} and applies the same merging algorithm as the \command{finalize} sub-command described in Sect.~\ref{sec:user:workflow}:
+\begin{lstlisting}[language=commands]
+$ nnlojet-merge [-C <config-file>] [-j [N]]
+\end{lstlisting}
+The merging is steered by a configuration file (default: \command{combine.ini} in the current directory), and the optional argument \command{-j [N]} runs it with \command{N} parallel workers (all available CPU cores if \command{N} is omitted).
+The configuration file has the following sections:
+\begin{itemize}
+  \item \command{[Paths]}: the directory \command{raw_dir} containing the histogram files and the output directory \command{out_dir};
+  \item \command{[Options]} (optional):
+  \begin{itemize}
+    \item \command{recursive = True}: also search the sub-directories of each part for histogram files;
+    \item \command{weights = True}: also write out the weights of the individual runs in the combination;
+    \item \command{trim = [<threshold>, <max-fraction>]}: override the default trimming parameters, see Sect.~\ref{sec:user:workflow} (\command{False} switches the trimming off);
+    \item \command{k-scan = [<nsteps>, <maxdev-steps>]}: override the default $k$-scan parameters (\command{False} switches the $k$-scan off);
+  \end{itemize}
+  \item \command{[Parts]}: one line per sub-directory of \command{raw_dir}, each containing the histogram files of one part of the calculation; an optional value (\command{<directory> = <name>}) sets the name of the part;
+  \item \command{[Observables]}: the observables to be combined, or \command{ALL} for all observables found in the files;
+  \item \command{[Merge]}, \command{[Final]}: named sums of parts and of \command{[Merge]} entries, written with the \command{+} operator (see the example below).
+\end{itemize}
+The results are written as files \command{<name>.<obs>.dat} to the sub-directories \command{Parts} (for each part and each \command{[Merge]} entry) and \command{Final} (for each \command{[Final]} entry) of \command{out_dir}.
+For example, with the histogram files of the LO and V contributions to an NLO calculation stored in the directories \command{raw/LO} and \command{raw/V}, the configuration
+\begin{lstlisting}[language=commands]
+[Paths]
+raw_dir = raw
+out_dir = combined
+
+[Parts]
+LO
+V
+
+[Observables]
+ALL
+
+[Final]
+lo  = LO
+nlo = LO + V
+\end{lstlisting}
+produces the final LO and NLO results as the files \command{lo.<obs>.dat} and \command{nlo.<obs>.dat} in the directory \command{combined/Final}.
 
 
 \subsection{Histogram data files}
@@ -2001,25 +2021,17 @@ In addition, the cross section contribution from events that fall outside of cho
 
 
 %--------------------
-\section{Conclusion}
+\section{Summary and support}
 \label{sec:concl}
 %--------------------
 
-This paper accompanies the open-source release of the parton-level event generator NNLOJET.
-The NNLOJET code is distributed under the GPLv3.0 license and can be downloaded from HEPForge:
-\myurl{http://nnlojet.hepforge.org}.
+NNLOJET is distributed under the GNU General Public License v3.0, and the source code can be downloaded from \myurl{https://nnlojet.github.io/releases.html}.
+NNLOJET is steered through a runcard, whose syntax is documented in Sect.~\ref{sec:runcard}; example runcards are provided on \myurl{https://nnlojet.github.io/examples.html}.
+The NNLOJET program can either be executed directly (Sect.~\ref{sec:user:nnlojet-exe}) or through the \command{nnlojet-run} workflow (Sect.~\ref{sec:user:workflow}), which is part of the distribution and dynamically adapts the usage of computing resources towards a pre-specified target accuracy.
 
-NNLOJET is steered through a runcard whose syntax is documented in this paper. Some example runcards are
-distributed with the release and more examples with sample output data are provided via
-\myurl{http://nnlojet.hepforge.org/examples.html}.
-The NNLOJET program can either be executed directly or through a workflow script that is part of the distribution and which dynamically adapts the usage of computing resources towards a pre-specified target accuracy.
-We described the usage of the \command{NNLOJET} executable and the \command{nnlojet-run} workflow script in detail.
-
-In its current release (v1.0.0), NNLOJET contains a range of lepton- and hadron-collider
-jet production processes of $2\to 2$ and $1\to 3$ kinematics.
-More processes and features will be added in future releases and the code documentation on \myurl{http://nnlojet.hepforge.org} will be kept up to date to reflect those changes.
-User feedback and bug reports should be addressed to:
-\href{mailto:nnlojet-support@cern.ch}{nnlojet-support@cern.ch}.
+Version v\nnlojetversion{} of NNLOJET contains a range of lepton- and hadron-collider jet production processes of $2\to 2$ and $1\to 3$ kinematics, listed in Sect.~\ref{sec:procs}.
+More processes and features will be added in future releases, and this manual and the documentation on \myurl{https://nnlojet.github.io} will be kept up to date to reflect those changes.
+User feedback and bug reports should be addressed to \href{mailto:nnlojet-support@cern.ch}{nnlojet-support@cern.ch}.
 
 
 %--------------------
@@ -2034,152 +2046,11 @@ and
 under contracts  200020-162487, 200021-172478,  200020-175595, 200021-197130, 200020-204200 and
 200021-231259, from the Swiss National Supercomputing Centre (CSCS) under project IDs ETH5f and UZH10,
 from the Royal Society, from the UK Science and Technology Facilities Council (STFC) under contracts ST/G000905/1,  ST/P001246/1,  ST/T001011/1  and ST/X000745/1, and from the National Science Foundation of China (NSFC) under contract No.12475085, No.12321005 and No.1223500.
-MM is supported by a Royal Society Newton International Fellowship (NIF/R1/232539).
-JP acknowledges Fundação para a Ciência e a Tecnologia (FCT) for its financial support through the programatic funding of R\&D units (contract UIDP/50007/2020)
-and under project CERN/FIS-PAR/0032/2021.
-The work of LB, XC, GF, MJ, and KS was supported by the UZH Forschungskredit Candoc and Postdoc schemes.
-
-% TODO: include funding information
+Further support has been provided by a Royal Society Newton International Fellowship (NIF/R1/232539), by the Fundação para a Ciência e a Tecnologia (FCT) through the programmatic funding of R\&D units (contract UIDP/50007/2020) and under project CERN/FIS-PAR/0032/2021, and by the UZH Forschungskredit Candoc and Postdoc schemes.
 
 
 
-\begin{appendix}
-\numberwithin{equation}{section}
 
-
-%--------------------
-\section{Example: \texorpdfstring{$Z+1j$}{Z+1j} at NNLO}
-\label{app:exampleZJ}
-%--------------------
-
-In this Appendix, we highlight an example calculation for the $Z+1j$ process at NNLO.
-The full runcard is provided below, implementing the following items:
-\begin{itemize}
-\item In the \runcard{PROCESS} block, we specify the process ($\PZ$-boson plus one
-  jet) and the collider (proton--proton collider at $\sqrt{s} = 7\,\TeV$.  We
-  further specify the jet algorithm used to reconstruct jets (anti-$k_t$ with $R
-  = 0.4$).  See Sect.~\ref{sec:runcard:proc}.
-\item In the \runcard{RUN} block, we specify the PDF set, here NNPDF3.1.
-  Additionally, we indicate a value for the technical cutoff (equal to the
-  default $t_\mathrm{cut} = 10^{-8}$) and we turn on the multi-channel adapatation
-  over individual channels (in this case, channels will be grouped such that
-  every phase-space point will evaluate a subset of 5 channels).  See
-  Sect.~\ref{sec:runcard:run}.
-\item In the \runcard{PARAMETERS} block, we select the $G_\mu$ scheme and
-  set the values for the masses and widths of the $\PZ$ and $\PW$ bosons and
-  for the Fermi constant $G_F$. See Sect.~\ref{sec:runcard:params}.
-\item In the \runcard{SELECTORS} block, we define the fiducial phase space for
-  the selection of events. In particular, we require leptons to have $p_{\rT} >
-  20\,\GeV$ and $|y| < 2.5$. Moreover, their angular distance in the
-  rapidity--azimuth plane should be $\Delta R_{\Pl\Pl} > 0.2$ and they should feature
-  an invariant mass $m_{\Pl\Pl} \in [66,116]\,\GeV$. Jets are required to have
-  $p_{\rT} > 30\,\GeV$ and $|y| < 4.4$, with $\Delta R_{\Pl j} > 0.5$. See
-  Sect.~\ref{sec:runcard:selectors}.
-\item In the \runcard{HISTOGRAMS} block, we declare some histograms, such as
-  the transverse momentum or the absolute rapidity of the
-  leading-$p_{\rT}$ jet. Note in particular some features like: the possibility
-  of specifying uniformly-spaced bins or declaring them with a custom list; the
-  file-name override (\runcard{ptj1 > ptj1_exc}) to avoid name clashes when
-  saving histograms; the histogram selectors to generate multi-differential
-  distributions (e.g.\ we fill the \runcard{ptz_y1} histogram with the
-  transverse momentum of the $\PZ$-boson only when $0.5 < |y_{Z}| < 1.0$). See
-  Sect.~\ref{sec:runcard:histograms}.
-\item In the \runcard{SCALES} block, we specify the set of renormalization and
-  factorization scales to be registered for the calculation: we adopt $\mu_R =
-  \mu_F = \frac{1}{2} H_T$ (with $H_T$ the scalar-$p_{\rT}$ sum over leptons and
-  jets) as central scale and we further compute six additional combinations of
-  $\mu_R$ and $\mu_F$ according to the usual 7-point scale variation
-  prescription to estimate theory uncertanties. See
-  Sect.~\ref{sec:runcard:scales}.
-\item The \runcard{CHANNELS} block is left empty as it will be automatically
-  populated by the workflow described in
-  Sect.~\ref{sec:user:workflow}. See Sect.~\ref{sec:runcard:channels}.
-\end{itemize}
-
-\begin{lstlisting}[language=nnlojet]
-PROCESS ZJ
-  collider = pp
-  sqrts = 7000.0
-  jet = antikt[0.4]
-END_PROCESS
-
-RUN EXZJ
-  PDF = NNPDF31_nnlo_as_0118[0]
-  tcut = 1d-8
-  multi_channel = 5
-END_RUN
-
-PARAMETERS
-  MASS[Z] = 91.1876
-  WIDTH[Z] = 2.4952
-  MASS[W] = 80.385
-  WIDTH[W] = 2.085
-  SCHEME[alpha] = Gmu
-  GF = 1.1663787d-5
-END_PARAMETERS
-
-SELECTORS
-  select ptlm           min = 20
-  select ptlp           min = 20
-  select abs_ylm        max = 2.5
-  select abs_ylp        max = 2.5
-  select dr_l12         min = 0.2
-  select mll            min = 66   max = 116
-  select jets_pt        min = 30
-  select jets_abs_y     max = 4.4
-  select min_dr_lj      min = 0.5
-END_SELECTORS
-
-HISTOGRAMS
-  njets [-0.5,0.5,1.5,2.5,3.5]
-  ptj1 [30,40,60,80,120,160,200,250,310,370,450,550,700]
-  abs_yj1 [0,0.4,0.8,1.2,1.6,2.0,2.4,2.8,3.4,4.4]
-  ptj1 > ptj1_exc [30,40,60,80,120,160,200,250,310,370,450]
-  HISTOGRAM_SELECTORS
-    select njets min = 1 max = 1
-  END_HISTOGRAM_SELECTORS
-  ptz min = 30 max = 330 nbins = 10
-  ptz > ptz_y1 min = 30 max = 330 nbins = 10
-  HISTOGRAM_SELECTORS
-    select abs_yz min = 0.5  max = 1.0
-  END_HISTOGRAM_SELECTORS
-END_HISTOGRAMS
-
-SCALES
-  muf = 0.50 * ht_full    mur = 0.50 * ht_full
-  muf = 0.25 * ht_full    mur = 0.50 * ht_full
-  muf = 0.50 * ht_full    mur = 0.25 * ht_full
-  muf = 0.25 * ht_full    mur = 0.25 * ht_full
-  muf = 1.00 * ht_full    mur = 0.50 * ht_full
-  muf = 0.50 * ht_full    mur = 1.00 * ht_full
-  muf = 1.00 * ht_full    mur = 1.00 * ht_full
-END_SCALES
-
-CHANNELS
-END_CHANNELS
-\end{lstlisting}
-
-The above runcard can be used as input to the job-submission workflow described
-in Sect.~\ref{sec:user:workflow}.
-After a run on the CERN lxplus submission
-system with a total runtime of order 50k CPU hours, one obtains a value of
-$68.5(2)$~pb for the total NNLO fiducial cross section.
-Figure~\ref{fig:exZJ} shows an example of a differential distribution, namely the transverse momentum of the leading jet.
-The runcard with all generated data files and plots are included as ancillary files to this publication.
-
-We remind the reader that more example runcards, including reference results, are
-available on the website \myurl{https://nnlojet.hepforge.org/examples.html}.
-
-\begin{figure}[tb]
-  \centering
-  \includegraphics[width=0.6\textwidth]{plot_ptj1.pdf}
-  \caption{Differential distributions at LO, NLO, and NNLO for the transverse
-    momentum of the leading jet in $Z+1j$. The uncertainty bands represent the envelope of a 7-point scale variation.}
-  \label{fig:exZJ}
-\end{figure}
-
-
-\end{appendix}
 
 
 %%%%%%%%% END TODO: CONTENTS
