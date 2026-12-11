@@ -1,6 +1,60 @@
 <h2>Releases of NNLOJET</h2>
 <p>These release downloads are hosted on the original NNLOJET HEPForge site.</p>
 <ul>
+  <li>v1.0.3 (11/12/2026): <a href="https://nnlojet.hepforge.org/nnlojet-v1.0.3.tar.gz">nnlojet-v1.0.3.tar.gz</a>
+    <p>New process <code>GJ_frag</code> with photon fragmentation, bug fixes affecting NNLO results, and a reworked <code>nnlojet-run</code> workflow. Changes compared to v1.0.2:</p>
+    <p><strong>New features</strong></p>
+    <ul>
+      <li><strong>Photon fragmentation and fixed-cone photon isolation (<code>GJ_frag</code>).</strong>
+        New process <code>GJ_frag</code> for photon production (photon plus jet and inclusive photon) including the photon-fragmentation contribution, which is required for fixed-cone photon isolation.
+        It is activated with the <code>photon_fragmentation</code> option (ALEPH, BFG0, BFGI, BFGII), and the photon-fragmentation scale can be set separately through <code>muF = [&lt;sclF&gt;,&lt;sclA&gt;]</code>, where <code>&lt;sclF&gt;</code> is the factorisation scale and <code>&lt;sclA&gt;</code> the photon-fragmentation scale.
+        In setups that eliminate the fragmentation component, e.g. with a smooth cone isolation, <code>GJ_frag</code> gives the same results as <code>GJ</code>, where the latter process remains.</li>
+      <li><strong>Lepton-beam polarisation</strong> (<code>pol</code> in the <code>PROCESS</code> block), so far available for neutral-current DIS (<code>epLJ</code>, <code>epLJJ</code>), is now also available for electron&ndash;positron collisions (<code>eeJJ</code>, <code>eeJJJ</code>).
+        It only affects contributions from Z-boson exchange: for neutral-current DIS this requires <code>V_NC = ZGAMMA</code> or <code>Z</code>. For charged-current DIS the option is accepted but has no effect.</li>
+      <li><strong>Python for the workflow.</strong> New CMake option <code>-DDOKAN_FETCH_PYTHON=ON</code>: instead of requiring a system Python &ge; 3.10, a self-contained Python 3.12 is downloaded and installed under the install prefix, used only for the <code>nnlojet-run</code> environment.</li>
+    </ul>
+    <p><strong>Bug fixes affecting results</strong></p>
+    <ul>
+      <li><strong>NNLO subtraction terms (mass factorisation).</strong> Fixes in the mass-factorisation terms of the double-virtual (VV) subtraction for <code>qqp</code> channels of photon plus jet (<code>GJ</code>), Higgs plus jet (<code>HJ</code> and the Higgs-decay variants), <code>WpJ</code>/<code>WmJ</code>, <code>ZJ</code> and dijet (<code>JJ</code>) production.</li>
+      <li><strong>Higgs plus jet (<code>HJ</code> and the Higgs-decay variants).</strong> Sign correction in one integrated subtraction term.</li>
+      <li>Fix missing <code>double complex</code> declaration in the one-loop H+4-gluon amplitude.</li>
+      <li><strong>Dijet production.</strong> Corrections to NNLO subtraction terms for dijet production (<code>JJ</code>).</li>
+      <li><strong>Three-jet production in e<sup>+</sup>e<sup>&minus;</sup> (<code>eeJJJ</code>).</strong> Fix in the normalisation of the n<sub>f</sub>-dependent term in the identical-quark four-quark channels.</li>
+      <li><strong>Cached observables.</strong> Observables that are not defined for a given momentum configuration (e.g. a sub-leading-jet observable in an event with fewer jets) are no longer filled from cached values.</li>
+      <li><strong>Scale overrides with <code>scale_coefficients = .true.</code></strong>: when the central scale had a prefactor different from 1, the factor of the reference histogram was reset to 1. The behaviour of scale overrides is now consistent across histograms and multi-runs.</li>
+    </ul>
+    <p><strong>Other fixes and improvements</strong></p>
+    <ul>
+      <li>Up to 15 scale combinations per run (was 7).</li>
+      <li>Negative &ldquo;elapsed time&rdquo; at the end of long runs fixed (64-bit counters).</li>
+      <li>Improved conditioning of the scale-coefficient reconstruction.</li>
+      <li>Improved numerical stability of the integrated soft sub-antenna terms.</li>
+    </ul>
+    <p><strong><code>nnlojet-run</code> workflow</strong></p>
+    <ul>
+      <li><strong>Important fix in the merging</strong>, which prevents the underestimation of Monte Carlo uncertainties of combined results; critical fix in how the cross section of each part of the calculation is updated.</li>
+      <li><strong>New merge implementation</strong> to improve outlier detection with more conservative defaults.</li>
+      <li><strong>New sub-commands:</strong> <code>doctor</code> (check and repair the run database against the job directories, <code>--scan-dir</code>) and <code>signal</code> (<code>signal &lt;run&gt; merge</code> triggers an immediate merge of a running calculation).</li>
+      <li><strong>New command <code>nnlojet-merge</code></strong>: standalone merging of NNLOJET histogram files, independent of the workflow database.</li>
+      <li><strong>New options:</strong>
+        <ul>
+          <li><code>submit</code>: <code>--channels</code>, <code>--skip-channels</code>, <code>--warmup/--no-warmup</code>, <code>--live-monitor/--no-live-monitor</code>, <code>--log-level</code>;</li>
+          <li><code>finalize</code>: <code>--skip-grids</code>, <code>--reset</code>, <code>--local-cores</code>;</li>
+          <li><code>config</code>: <code>--restore-defaults</code>;</li>
+          <li><code>--print-completion {bash,zsh,tcsh}</code> for shell completion (replaces the static <code>completion.sh</code>; new dependency <code>shtab</code>).</li>
+        </ul>
+      </li>
+      <li><strong>Slurm template changed.</strong> For existing Slurm runs, re-run <code>nnlojet-run config &lt;run&gt;</code> to install the new template; <code>submit</code> stops otherwise. The new template also fixes <code>--cpus-per-task</code> and <code>#SBATCH</code> lines that were ignored.</li>
+      <li><strong>Raw data</strong> can be stored at a different location (e.g. EOS), set through <code>config --advanced</code>.</li>
+      <li><strong>Job dispatching rewritten:</strong> more robust resubmission and recovery of jobs, detection of parts that cannot progress, and more robust HTCondor and Slurm back-ends.</li>
+    </ul>
+    <p><strong>Build system</strong></p>
+    <ul>
+      <li>CMake &ge; 3.24 is now required.</li>
+      <li>The <code>OPENMP</code> CMake option has been removed; OpenMP can no longer be enabled.</li>
+      <li>Installing the workflow now stops if creating its Python environment fails; <code>nnlojet-run</code> and <code>nnlojet-merge</code> are installed as wrapper scripts that isolate that environment.</li>
+    </ul>
+  </li>
   <li>v1.0.2 (11/06/2025): <a href="https://nnlojet.hepforge.org/nnlojet-v1.0.2.tar.gz">nnlojet-v1.0.2.tar.gz</a>
      <p>Bugfixes and improvements for performance and reliability to the nnlojet-run workflow</p>
   </li>
